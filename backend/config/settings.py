@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles", 
     "applicants", 
     "services",
+    "applications",
 ]
 
 MIDDLEWARE = [
