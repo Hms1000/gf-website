@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     "applicants", 
     "services",
     "applications",
+    "core",
 ]
 
 MIDDLEWARE = [
