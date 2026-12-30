@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+    <h1>Welcome</h1>
+    <p>Get your documents with G&F</p>
+
+    <h2>Our Services</h2>
+    {% for category in categories %}
+        <article>
+            <h3>{{ category.name }}</h3>
+            <p>{{ category.description }}</p>
+        </article>
+    {% empty %}
+        <p>No services available yet.</p>
+    {% endfor %}
+{% endblock %}
+
+
+
+
+
+
+
