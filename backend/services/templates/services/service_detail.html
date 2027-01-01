@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}{{service.name}}{% endblock %}
+
+{% block content %}
+    <p><a href="{% url 'services:list' %}">&larr;All Services</a></p>
+    <h1>{{ service.name }}</h1>
+    <p><small>{{ service.category.name }} &middot; {{ service.get_flow_type_display }}</small></p>
+    <p>{{service.description}}</p>
+    <p><strong>Fee: R{{ service.fee }}</strong></p>
+
+    {% if service.required_documents.all %}
+        <h2>Documents you need</h2>
+        <ul>
+            {% for doc in service.required_documents.all %}
+                <li>
+                    {{ doc.label }}{% if not doc.is_required %} (optional){% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No documents are needed for this service</p>
+    {% endif %}
+
+    <a href="#" role="button" aria-disabled="true">Start (coming soon)</a>
+{% endblock %}
+
